@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida ✺</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #2b2b2b;
+            color: #e8e3d8;
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Parallax background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(200, 190, 170, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 70% 80%, rgba(200, 190, 170, 0.06) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(200, 190, 170, 0.04) 0%, transparent 60%);
+            z-index: -1;
+            animation: floatBackground 25s ease-in-out infinite;
+        }
+
+        @keyframes floatBackground {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1); 
+            }
+            33% { 
+                transform: translate(-20px, 20px) scale(1.02); 
+            }
+            66% { 
+                transform: translate(20px, -10px) scale(0.98); 
+            }
+        }
+
+        /* Breathing Exercise Screen */
+        .breathing-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2b2b2b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .breathing-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .breathing-instruction {
+            font-size: 1.1rem;
+            color: #d4c4aa;
+            margin-bottom: 80px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            max-width: 400px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 190, 170, 0.3), rgba(200, 190, 170, 0.1));
+            border: 2px solid rgba(200, 190, 170, 0.4);
+            transition: all 4s ease-in-out;
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.8);
+            background: radial-gradient(circle, rgba(200, 190, 170, 0.4), rgba(200, 190, 170, 0.15));
+        }
+
+        .breathing-counter {
+            margin-top: 80px;
+            font-size: 0.9rem;
+            color: #8a8a8a;
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeInDown 0.6s ease;
+            color: #d4c4aa;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        h1:hover {
+            color: #e8dcc8;
+            transform: translateX(5px);
+            text-shadow: 0 0 30px rgba(200, 190, 170, 0.15);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .greeting {
+            color: #d4c4aa;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 400;
+            animation: fadeIn 0.8s ease 0.2s both;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .greeting:hover {
+            color: #e8dcc8;
+            transform: translateX(3px);
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .date-display {
+            color: #c8bea8;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+            background: rgba(200, 190, 170, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(200, 190, 170, 0.15);
+            animation: fadeIn 0.8s ease 0.3s both;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .date-display:hover {
+            background: rgba(200, 190, 170, 0.15);
+            border-color: rgba(200, 190, 170, 0.25);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 4px 12px rgba(200, 190, 170, 0.1);
+        }
+
+        .daily-word {
+            background: transparent;
+            border: none;
+            padding: 30px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeIn 0.8s ease 0.4s both;
+            transition: transform 0.4s ease;
+        }
+
+        .daily-word:hover {
+            transform: translateY(-3px);
+        }
+
+        .daily-word .intro {
+            font-size: 0.95rem;
+            color: #8a8a8a;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .daily-word:hover .intro {
+            color: #a0a0a0;
+        }
+
+        .daily-word .word {
+            font-weight: 400;
+            font-size: 2rem;
+            color: #d4c4aa;
+            letter-spacing: 2px;
+            display: block;
+            font-style: italic;
+            transition: all 0.4s ease;
+        }
+
+        .daily-word:hover .word {
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(200, 190, 170, 0.2);
+        }
+
+        .notice {
+            background: rgba(200, 190, 170, 0.12);
+            border: 1px solid rgba(200, 190, 170, 0.25);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            color: #d4c4aa;
+            animation: fadeIn 0.8s ease 0.5s both;
+        }
+
+        .question-block {
+            background: rgba(55, 55, 55, 0.5);
+            border: 1px solid rgba(200, 190, 170, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .question-block:nth-child(1) {
+            animation-delay: 0.6s;
+        }
+
+        .question-block:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-block:hover:not(.completed) {
+            background: rgba(60, 60, 60, 0.6);
+            border-color: rgba(200, 190, 170, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-block.completed {
+            background: rgba(45, 45, 45, 0.7);
+            border-color: rgba(200, 190, 170, 0.3);
+        }
+
+        .question-block.completed:hover {
+            background: rgba(48, 48, 48, 0.75);
+            border-color: rgba(200, 190, 170, 0.35);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(200, 190, 170, 0.08);
+        }
+
+        .question {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #d4c4aa;
+            transition: color 0.3s;
+        }
+
+        .question-block.completed .question {
+            color: #b3a690;
+        }
+
+        .input-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        textarea {
+            flex: 1;
+            height: 60px;
+            min-height: 60px;
+            max-height: 150px;
+            background: rgba(35, 35, 35, 0.7);
+            border: 1px solid rgba(200, 190, 170, 0.25);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: #e8e3d8;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        textarea::placeholder {
+            color: #6b6b6b;
+            transition: color 0.3s;
+        }
+
+        textarea:hover:not(:focus) {
+            border-color: rgba(200, 190, 170, 0.35);
+            background: rgba(35, 35, 35, 0.8);
+        }
+
+        textarea:hover:not(:focus)::placeholder {
+            color: #8a8a8a;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: rgba(200, 190, 170, 0.5);
+            background: rgba(35, 35, 35, 0.9);
+        }
+
+        .question-block.completed textarea {
+            background: rgba(200, 190, 170, 0.12);
+            border-color: rgba(200, 190, 170, 0.3);
+            color: #c8bea8;
+        }
+
+        .question-block.completed textarea:hover {
+            border-color: rgba(200, 190, 170, 0.35);
+        }
+
+        .submit-question-btn {
+            background: rgba(200, 190, 170, 0.2);
+            border: 1px solid rgba(200, 190, 170, 0.35);
+            color: #d4c4aa;
+            padding: 0 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 90px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .submit-question-btn:hover:not(.completed) {
+            background: rgba(200, 190, 170, 0.3);
+            border-color: rgba(200, 190, 170, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(200, 190, 170, 0.15);
+        }
+
+        .submit-question-btn:active:not(.completed) {
+            transform: scale(0.98);
+        }
+
+        .submit-question-btn.completed {
+            background: rgba(200, 190, 170, 0.25);
+            border-color: rgba(200, 190, 170, 0.4);
+            cursor: default;
+        }
+
+        .success-message {
+            background: rgba(200, 190, 170, 0.18);
+            border: 1px solid rgba(200, 190, 170, 0.35);
+            color: #d4c4aa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 20px rgba(200, 190, 170, 0.1);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: successPulse 0.6s ease;
+        }
+
+        @keyframes successPulse {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.95); 
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1); 
+            }
+        }
+
+        .success-message.persistent {
+            display: block;
+        }
+
+        /* Streak Counter */
+        .streak-counter {
+            background: transparent;
+            border: 1px solid rgba(200, 190, 170, 0.2);
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeIn 0.8s ease 0.8s both;
+            transition: all 0.4s ease;
+        }
+
+        .streak-counter:hover {
+            border-color: rgba(200, 190, 170, 0.3);
+            background: rgba(200, 190, 170, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .streak-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .streak-checkboxes {
+            display: flex;
+            gap: 6px;
+        }
+
+        .checkbox {
+            width: 12px;
+            height: 12px;
+            border: 1px solid rgba(200, 190, 170, 0.3);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox.filled {
+            background: rgba(200, 190, 170, 0.6);
+            border-color: rgba(200, 190, 170, 0.6);
+            animation: checkboxFill 0.4s ease;
+        }
+
+        @keyframes checkboxFill {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .streak-counter:hover .checkbox.filled {
+            background: rgba(200, 190, 170, 0.8);
+            transform: scale(1.1);
+        }
+
+        .streak-counter .streak-number {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #d4c4aa;
+            transition: all 0.3s ease;
+        }
+
+        .streak-counter:hover .streak-number {
+            color: #e8dcc8;
+            transform: scale(1.05);
+        }
+
+        .streak-counter .streak-label {
+            font-size: 0.85rem;
+            color: #8a8a8a;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .streak-counter:hover .streak-label {
+            color: #a0a0a0;
+        }
+
+        /* Yesterday's Reflections */
+        .yesterday-section {
+            margin-top: 40px;
+            padding-top: 0px;
+            animation: fadeIn 0.8s ease 0.9s both;
+        }
+
+        .yesterday-toggle {
+            background: transparent;
+            border: 1px solid rgba(200, 190, 170, 0.25);
+            color: #d4c4aa;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .yesterday-toggle:hover {
+            background: rgba(200, 190, 170, 0.1);
+            border-color: rgba(200, 190, 170, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .yesterday-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            margin-top: 20px;
+            opacity: 0;
+        }
+
+        .yesterday-content.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .yesterday-item {
+            background: rgba(45, 45, 45, 0.4);
+            border: 1px solid rgba(200, 190, 170, 0.15);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: yesterdayItemFade 0.5s ease forwards;
+        }
+
+        .yesterday-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .yesterday-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes yesterdayItemFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .yesterday-item:hover {
+            background: rgba(50, 50, 50, 0.5);
+            border-color: rgba(200, 190, 170, 0.25);
+            transform: translateX(5px);
+            transition: all 0.3s ease;
+        }
+
+        .yesterday-item .question-label {
+            font-size: 0.85rem;
+            color: #8a8a8a;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .yesterday-item .answer {
+            color: #c8bea8;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .no-yesterday {
+            color: #8a8a8a;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breathing Exercise Screen -->
+    <div class="breathing-screen" id="breathingScreen">
+        <div class="breathing-instruction" id="breathingInstruction">Toma la respiración más profunda que has tomado en todo el día</div>
+        <div class="breathing-circle" id="breathingCircle"></div>
+        <div class="breathing-counter" id="breathingCounter"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container main-content" id="mainContent">
+        <h1>Bienvenida ✺</h1>
+        <div class="greeting" id="greeting"></div>
+        <p class="date-display" id="currentDate"></p>
+
+        <div class="daily-word">
+            <div class="intro">Hoy, estás invitada a jugar con</div>
+            <span class="word" id="dailyWord"></span>
+        </div>
+
+        <form id="reflectionForm">
+            <div class="question-block" data-question="1">
+                <div class="question">¿Cuál es tu intención al entrar?</div>
+                <div class="input-container">
+                    <textarea 
+                        id="question1" 
+                        placeholder="Escribe tu intención..."
+                        rows="2"
+                    ></textarea>
+                    <button type="button" class="submit-question-btn" data-for="question1">
+                        Guardar
+                    </button>
+                </div>
+            </div>
+
+            <div class="question-block" data-question="2">
+                <div class="question">¿Cuál es tu prioridad el día de hoy?</div>
+                <div class="input-container">
+                    <textarea 
+                        id="question2" 
+                        placeholder="Escribe tu prioridad..."
+                        rows="2"
+                    ></textarea>
+                    <button type="button" class="submit-question-btn" data-for="question2">
+                        Guardar
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            ✓ Guardado. Que tengas un día lleno de intención y propósito. ✨
+        </div>
+
+        <!-- Streak Counter -->
+        <div class="streak-counter">
+            <div class="streak-info">
+                <div class="streak-checkboxes" id="streakCheckboxes">
+                    <!-- Checkboxes will be generated by JavaScript -->
+                </div>
+                <div>
+                    <span class="streak-number" id="streakNumber">0</span>
+                </div>
+            </div>
+            <div class="streak-label">días consecutivos</div>
+        </div>
+
+        <!-- Yesterday's Reflections -->
+        <div class="yesterday-section">
+            <button class="yesterday-toggle" id="yesterdayToggle">
+                <span>Ver reflexiones de ayer</span>
+                <span id="toggleIcon">▼</span>
+            </button>
+            <div class="yesterday-content" id="yesterdayContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Daily words pool
+        const dailyWords = [
+            'curiosidad', 'fluidez', 'claridad', 'presencia', 'apertura',
+            'gratitud', 'valentía', 'suavidad', 'confianza', 'expansión',
+            'creatividad', 'alegría', 'calma', 'fuerza', 'ligereza',
+            'autenticidad', 'conexión', 'libertad', 'equilibrio', 'compasión'
+        ];
+
+        // Breathing exercise
+        let breathingCycle = 0;
+        let breathingPhase = 'inhale'; // inhale, hold, exhale
+
+        function startBreathingExercise() {
+            const screen = document.getElementById('breathingScreen');
+            const circle = document.getElementById('breathingCircle');
+            const instruction = document.getElementById('breathingInstruction');
+
+            function breatheCycle() {
+                if (breathingCycle >= 1) {
+                    // Finish breathing exercise
+                    screen.classList.add('hidden');
+                    setTimeout(() => {
+                        document.getElementById('mainContent').classList.add('visible');
+                    }, 500);
+                    return;
+                }
+
+                if (breathingPhase === 'inhale') {
+                    instruction.textContent = 'Inhala';
+                    circle.classList.add('inhale');
+                    breathingPhase = 'hold';
+                    setTimeout(breatheCycle, 4000);
+                } else if (breathingPhase === 'hold') {
+                    instruction.textContent = 'Sostén';
+                    breathingPhase = 'exhale';
+                    setTimeout(breatheCycle, 2000);
+                } else if (breathingPhase === 'exhale') {
+                    instruction.textContent = 'Exhala';
+                    circle.classList.remove('inhale');
+                    breathingPhase = 'inhale';
+                    breathingCycle++;
+                    if (breathingCycle < 1) {
+                        setTimeout(breatheCycle, 4000);
+                    } else {
+                        setTimeout(breatheCycle, 4000);
+                    }
+                }
+            }
+
+            breatheCycle();
+        }
+
+        // Start breathing exercise on load
+        window.addEventListener('load', function() {
+            startBreathingExercise();
+        });
+
+        // Time-based greeting
+        function getGreeting() {
+            const hour = new Date().getHours();
+            if (hour < 12) {
+                return 'Buenos días';
+            } else if (hour < 18) {
+                return 'Buenas tardes';
+            } else {
+                return 'Buenas noches';
+            }
+        }
+
+        document.getElementById('greeting').textContent = getGreeting();
+
+        // Display current date
+        const dateDisplay = document.getElementById('currentDate');
+        const today = new Date();
+        const day = today.getDate();
+        const month = today.toLocaleDateString('es-ES', { month: 'long' });
+        dateDisplay.textContent = `${day} de ${month}`;
+
+        // Daily word - consistent per day
+        function getDailyWord() {
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+            return dailyWords[dayOfYear % dailyWords.length];
+        }
+
+        document.getElementById('dailyWord').textContent = getDailyWord();
+
+        // Form handling
+        const form = document.getElementById('reflectionForm');
+        const successMessage = document.getElementById('successMessage');
+        const question1Input = document.getElementById('question1');
+        const question2Input = document.getElementById('question2');
+        const submitButtons = document.querySelectorAll('.submit-question-btn');
+
+        // Load data from sessionStorage if available
+        window.addEventListener('load', function() {
+            const q1 = sessionStorage.getItem('question1');
+            const q2 = sessionStorage.getItem('question2');
+            
+            if (q1) {
+                question1Input.value = q1;
+                markAsCompleted(question1Input.parentElement.parentElement);
+            }
+            if (q2) {
+                question2Input.value = q2;
+                markAsCompleted(question2Input.parentElement.parentElement);
+            }
+
+            // Update streak
+            updateStreak();
+            
+            // Load yesterday's reflections
+            loadYesterdayReflections();
+        });
+
+        function markAsCompleted(questionBlock) {
+            questionBlock.classList.add('completed');
+            const btn = questionBlock.querySelector('.submit-question-btn');
+            btn.classList.add('completed');
+            btn.textContent = '✓';
+        }
+
+        function submitQuestion(questionId) {
+            const input = document.getElementById(questionId);
+            const questionBlock = input.closest('.question-block');
+            
+            if (input.value.trim()) {
+                // Save to sessionStorage
+                sessionStorage.setItem(questionId, input.value);
+                
+                // Also save to localStorage with date for history
+                const historyKey = `reflection_${today.toDateString()}`;
+                const history = JSON.parse(localStorage.getItem(historyKey) || '{}');
+                history[questionId] = input.value;
+                history.date = today.toISOString();
+                localStorage.setItem(historyKey, JSON.stringify(history));
+                
+                // Mark as completed
+                markAsCompleted(questionBlock);
+                
+                // Update streak if both questions are answered
+                if (sessionStorage.getItem('question1') && sessionStorage.getItem('question2')) {
+                    saveCompletionDate();
+                    updateStreak();
+                }
+                
+                // Show success message
+                if (questionId === 'question1') {
+                    showBriefSuccess();
+                    setTimeout(() => {
+                        question2Input.focus();
+                    }, 300);
+                } else if (questionId === 'question2') {
+                    showFinalSuccess();
+                }
+            }
+        }
+
+        // Handle button clicks
+        submitButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    const questionId = this.getAttribute('data-for');
+                    submitQuestion(questionId);
+                }
+            });
+        });
+
+        // Handle Enter key
+        question1Input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                submitQuestion('question1');
+            }
+        });
+
+        question2Input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                submitQuestion('question2');
+            }
+        });
+
+        // Auto-save on input change
+        question1Input.addEventListener('input', function() {
+            sessionStorage.setItem('question1', this.value);
+        });
+
+        question2Input.addEventListener('input', function() {
+            sessionStorage.setItem('question2', this.value);
+        });
+
+        function showBriefSuccess() {
+            successMessage.textContent = '✓ Guardado';
+            successMessage.classList.add('show');
+            
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+                setTimeout(() => {
+                    successMessage.textContent = '✓ Guardado. Que tengas un día lleno de intención y propósito. ✨';
+                }, 300);
+            }, 1000);
+        }
+
+        function showFinalSuccess() {
+            successMessage.classList.add('show');
+            successMessage.classList.add('persistent');
+        }
+
+        // Streak Counter Functions
+        function saveCompletionDate() {
+            const completions = JSON.parse(localStorage.getItem('completionDates') || '[]');
+            const todayString = today.toDateString();
+            
+            if (!completions.includes(todayString)) {
+                completions.push(todayString);
+                localStorage.setItem('completionDates', JSON.stringify(completions));
+            }
+        }
+
+        function updateStreak() {
+            const completions = JSON.parse(localStorage.getItem('completionDates') || '[]');
+            const streakNumber = document.getElementById('streakNumber');
+            const streakCheckboxes = document.getElementById('streakCheckboxes');
+            
+            if (completions.length === 0) {
+                streakNumber.textContent = '0';
+                streakCheckboxes.innerHTML = '';
+                return;
+            }
+
+            // Sort dates
+            const sortedDates = completions.map(d => new Date(d)).sort((a, b) => b - a);
+            
+            let streak = 0;
+            let currentDate = new Date(today);
+            currentDate.setHours(0, 0, 0, 0);
+
+            for (let i = 0; i < sortedDates.length; i++) {
+                const checkDate = new Date(sortedDates[i]);
+                checkDate.setHours(0, 0, 0, 0);
+                
+                const expectedDate = new Date(currentDate);
+                expectedDate.setDate(expectedDate.getDate() - streak);
+                expectedDate.setHours(0, 0, 0, 0);
+
+                if (checkDate.getTime() === expectedDate.getTime()) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+
+            streakNumber.textContent = streak;
+
+            // Generate checkboxes (show max 7)
+            const displayStreak = Math.min(streak, 7);
+            let checkboxesHTML = '';
+            for (let i = 0; i < displayStreak; i++) {
+                checkboxesHTML += '<div class="checkbox filled"></div>';
+            }
+            streakCheckboxes.innerHTML = checkboxesHTML;
+        }
+
+        // Yesterday's Reflections
+        const yesterdayToggle = document.getElementById('yesterdayToggle');
+        const yesterdayContent = document.getElementById('yesterdayContent');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        yesterdayToggle.addEventListener('click', function() {
+            const isOpen = yesterdayContent.classList.contains('open');
+            yesterdayContent.classList.toggle('open');
+            toggleIcon.textContent = isOpen ? '▼' : '▲';
+        });
+
+        function loadYesterdayReflections() {
+            const yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayKey = `reflection_${yesterday.toDateString()}`;
+            const yesterdayData = JSON.parse(localStorage.getItem(yesterdayKey) || 'null');
+
+            if (yesterdayData && (yesterdayData.question1 || yesterdayData.question2)) {
+                let html = '';
+                
+                if (yesterdayData.question1) {
+                    html += `
+                        <div class="yesterday-item">
+                            <div class="question-label">Intención</div>
+                            <div class="answer">${yesterdayData.question1}</div>
+                        </div>
+                    `;
+                }
+                
+                if (yesterdayData.question2) {
+                    html += `
+                        <div class="yesterday-item">
+                            <div class="question-label">Prioridad</div>
+                            <div class="answer">${yesterdayData.question2}</div>
+                        </div>
+                    `;
+                }
+                
+                yesterdayContent.innerHTML = html;
+            } else {
+                yesterdayContent.innerHTML = '<div class="no-yesterday">No hay reflexiones del día anterior</div>';
+            }
+        }
+    </script>
+</body>
+</html>
